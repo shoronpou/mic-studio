@@ -38,19 +38,21 @@ Every stage is causal and keeps its state between blocks, so rendering a WAV off
 (max difference at floating-point rounding level, checked by `tests/test_blocks.py`; on the real
 live path the author measured -95 dB residual, i.e. 32-bit float rounding).
 
-### Shipped variants
+### Variants used in the experiments (personal EQ, not shipped)
 
-| Chain | Difference | Intended for |
+These chains were fitted to the author's voice and headset. They are named here because the results
+below refer to them; the repository ships only `starter`.
+
+| Chain | Difference | Role in the experiments |
 |-------|-----------|--------------|
 | `game` | weak, warm EQ (20 % of the way toward an average male speech spectrum) | the headline measurement row |
 | `chat_vt100` | EQ moved all the way toward the averaged spectrum of commercial streamers' speech | the direction the listener picked in a blind test |
-| `chat_thick` | `chat_vt100` + 3 dB peak at 200 Hz (Q 0.9) | default: body without muddiness |
+| `chat_thick` | `chat_vt100` + 3 dB peak at 200 Hz (Q 0.9) | body without muddiness |
 | `game_rich` | `chat_thick` + low-mid saturation (100-600 Hz, harmonics only) + parallel compression, gentler 7 kHz lift | the listener's final pick, although NISQA ranks it lower |
-| `starter` | high-pass only, no microphone-specific EQ | a neutral start for a new microphone |
-| `dsp_only` | no neural model | works without downloading anything |
+### Shipped chain
 
-The EQ numbers were fitted to one headset and one voice. They are an example of the method, not a
-universal preset: start from `starter`, run `calibrate`, and design your own EQ.
+`starter`: high-pass, DPDFNet-2, de-esser, compressor, gain and limiter, with no microphone-specific EQ.
+Start there, run `calibrate`, and fit your own EQ with the method below.
 
 ### What the EQ fit did
 
@@ -157,7 +159,7 @@ Outcomes, each a single listener:
 - Chose the streamer-direction EQ (`chat_vt100`) over `game`, despite its -0.07 NISQA.
 - Chose `game_rich` over the NVIDIA Studio Voice (Full) version: sibilants were harder to hear with Studio Voice.
 - Later chose a version of `game_rich` with the 7 kHz lift halved (+0.037 [+0.019, +0.057] NISQA over the
-  previous pick) - that is the shipped `game_rich`.
+  previous pick) - the author's final `game_rich` (not shipped).
 
 Taste decides where the metrics are indifferent or disagree; the metric decides everything else.
 
@@ -197,14 +199,14 @@ python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
 python -m micstudio models download                     # DPDFNet weights, Apache-2.0
 python -m pytest                                        # synthetic signals only
-python -m micstudio render in.wav out.wav --chain chat_thick
+python -m micstudio render in.wav out.wav --chain starter
 
 # objective scoring (optional; NISQA weights are CC BY-NC-SA 4.0, non-commercial)
 pip install -r requirements-eval.txt                    # in a separate environment
 python -m micstudio models download nisqa --accept-nisqa-license
-python tools/nisqa_score.py renders/raw renders/chat_thick
-python tools/nisqa_compare.py renders/raw renders/chat_thick
-python tools/ab_page.py ab renders/raw/talk.wav renders/chat_thick/talk.wav
+python tools/nisqa_score.py renders/raw renders/starter
+python tools/nisqa_compare.py renders/raw renders/starter
+python tools/ab_page.py ab renders/raw/talk.wav renders/starter/talk.wav
 ```
 
 References: DPDFNet (Ceva IP; [github.com/ceva-ip/DPDFNet](https://github.com/ceva-ip/DPDFNet)); NISQA

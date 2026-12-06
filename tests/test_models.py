@@ -47,5 +47,5 @@ def test_model_is_deterministic_across_runs():
 @needs_weights
 def test_shipped_neural_chain_runs_and_respects_the_limiter():
     x = synthetic_speech(3.0)[0]
-    y = dsp.run_offline(config.load_chain("chat_thick"), x)
+    y = dsp.run_offline(config.load_chain("starter"), x)
     assert np.all(np.isfinite(y)) and np.max(np.abs(y)) <= 10 ** (-2.5 / 20) + 1e-9

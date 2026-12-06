@@ -57,7 +57,7 @@ def main(argv=None):
     s = sub.add_parser("live", help="microphone -> chain -> output device (e.g. a virtual cable)")
     s.add_argument("--input", required=True, help='microphone: device index or (part of) the name, e.g. "Razer Barracuda X"')
     s.add_argument("--output", required=True, help='where to send the result, e.g. "CABLE Input" (VB-CABLE)')
-    s.add_argument("--chain", default="chat_thick", help="chain name or JSON path (see `micstudio chains`)")
+    s.add_argument("--chain", default="starter", help="chain name or JSON path (see `micstudio chains`)")
     s.add_argument("--target-q", type=int, default=3, help="output buffer in 10 ms blocks (default 3)")
     s.add_argument("--seconds", type=float, help="stop after N seconds and print statistics as JSON")
     s.add_argument("--status-file", help="write statistics as JSON to this file every second")
@@ -68,12 +68,12 @@ def main(argv=None):
     s = sub.add_parser("render", help="process a recording offline with a chain")
     s.add_argument("input")
     s.add_argument("output")
-    s.add_argument("--chain", default="chat_thick")
+    s.add_argument("--chain", default="starter")
     s.set_defaults(fn=_cmd_render)
 
     s = sub.add_parser("calibrate", help="suggest the output gain so speech lands on a target loudness")
     s.add_argument("input", help="a recording of you talking normally (>= 10 s)")
-    s.add_argument("--chain", default="chat_thick")
+    s.add_argument("--chain", default="starter")
     s.add_argument("--target-lufs", type=float, default=-20.0)
     s.set_defaults(fn=_cmd_calibrate)
 

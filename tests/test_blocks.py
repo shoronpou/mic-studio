@@ -5,7 +5,10 @@ import pytest
 from conftest import RATE, synthetic_speech
 from micstudio import config, dsp
 
-NO_MODEL_CHAINS = ["dsp_only"]
+from pathlib import Path
+
+NO_MODEL = str(Path(__file__).parent / "fixtures" / "no_model.json")
+NO_MODEL_CHAINS = [NO_MODEL]
 
 
 @pytest.mark.parametrize("name", NO_MODEL_CHAINS)
@@ -38,13 +41,13 @@ def test_every_stage_type_is_block_invariant():
 
 def test_chain_output_length_matches_input_and_is_finite():
     x = synthetic_speech(1.0)[0]
-    y = dsp.run_offline(config.load_chain("dsp_only"), x)
+    y = dsp.run_offline(config.load_chain(NO_MODEL), x)
     assert y.shape == x.shape and np.all(np.isfinite(y))
 
 
 def test_ragged_final_block_is_handled():
     x = synthetic_speech(1.0)[0][: RATE + 123]
-    y = dsp.run_offline(config.load_chain("dsp_only"), x)
+    y = dsp.run_offline(config.load_chain(NO_MODEL), x)
     assert len(y) == len(x)
 
 
@@ -55,5 +58,5 @@ def test_unknown_stage_type_is_rejected():
 
 def test_limiter_ceiling_holds_for_the_whole_shipped_dsp_chain():
     x = synthetic_speech(2.0)[0] * 30  # absurdly hot input
-    y = dsp.run_offline(config.load_chain("dsp_only"), x)
+    y = dsp.run_offline(config.load_chain(NO_MODEL), x)
     assert np.max(np.abs(y)) <= 10 ** (-2.5 / 20) + 1e-9

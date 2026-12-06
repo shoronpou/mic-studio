@@ -19,7 +19,7 @@
 
 ## 結果
 
-1人の声・1台のヘッドセット（Razer Barracuda X Chroma）での測定です。品質の行は、同じ 26 区間（各 8 秒）の
+1人の声・1台のヘッドセット（Razer Barracuda X Chroma）での測定です。実験では作者の声に合わせた EQ のチェーン（`game`・`chat_vt100`・`chat_thick`・`game_rich`）を使いましたが、これらは個人向けなので同梱していません。同梱するのは中立の `starter` 1本だけで、自分の EQ はその上に作ります。品質の行は、同じ 26 区間（各 8 秒）の
 NISQA MOS の対の差で、基準は各行に書いたもの、区間は 95% ブートストラップです。
 
 | 比較 | NISQA MOS の差 |
@@ -59,7 +59,7 @@ pip install -r requirements.txt
 
 python -m micstudio models download      # DPDFNet-2 の重み（Apache-2.0）を ./data/models に取得
 python -m micstudio devices              # マイクと「CABLE Input」の名前を確認
-python -m micstudio live --input "Razer Barracuda X" --output "CABLE Input" --chain chat_thick
+python -m micstudio live --input "Razer Barracuda X" --output "CABLE Input" --chain starter
 ```
 
 そのあと、Discord・Zoom・OBS のマイクに **CABLE Output** を選びます。アプリ側のノイズ抑制・エコー除去・自動ゲインは
@@ -71,7 +71,7 @@ Razer のヘッドセットは、動作を確かめた一例です。
 音声デバイスに触れずに試すには:
 
 ```powershell
-python -m micstudio render noisy.wav clean.wav --chain chat_thick
+python -m micstudio render noisy.wav clean.wav --chain starter
 python -m micstudio calibrate noisy.wav --chain starter     # -20 LUFS に合わせる出力ゲインの目安を出す
 python -m pytest                                            # 合成信号だけのテスト
 ```
@@ -116,10 +116,9 @@ python -m pytest                                            # 合成信号だけ
 ```
 
 EQ のフィルターは `[種類, 周波数 Hz, ゲイン dB, Q]` で、種類は `HP`・`LP`・`PK`・`LSC`・`HSC` です。式は RBJ クックブックで、
-Equalizer APO のフィルターと同じです。同梱のチェーンは `chat_thick`（既定）・`chat_vt100`・`game`・`game_rich`・
-`starter`（新しいマイク向けの中立版）・`dsp_only`（AI モデルなし）です。
-**同梱チェーンの EQ の値は、1 台のヘッドセットと 1 人の声に合わせたものです。** 自分のマイクでは `starter` から始め、
-`calibrate` で音量を合わせてください。
+Equalizer APO のフィルターと同じです。同梱するチェーンは `starter` 1本だけです（ハイパス・DPDFNet-2・ディエッサー・
+コンプレッサー・ゲイン・リミッター。マイク固有の EQ なし）。`./data/chains/` に写し、自分の声の録音で `calibrate` を実行して、
+EQ の段を足してください。作り方は [docs/DESIGN.md](docs/DESIGN.md) にあります。
 
 ## 限界
 

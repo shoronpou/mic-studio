@@ -25,7 +25,7 @@ ROWS = [
 def chain_svg() -> str:
     boxes = [
         ("Microphone", "WASAPI shared", "48 kHz, 10 ms blocks"),
-        ("Personal EQ", "RBJ biquads", "high-pass 75 Hz + fit"),
+        ("Your EQ", "RBJ biquads", "fit to your voice"),
         ("DPDFNet-2", "ONNX, CPU, 1 thread", "AI denoise, 11.7 ms"),
         ("De-esser", "4 - 9.5 kHz band", "3:1 above -36 dB"),
         ("Compressor", "3:1 above -32 dB", "8 ms / 120 ms"),
@@ -59,9 +59,8 @@ def chain_svg() -> str:
     out.append(f'<path d="M{xb0} {y0 + bh + 18} v8 H{xb1} v-8" fill="none" stroke="#2f6fdb" stroke-width="1.5"/>')
     out.append(f'<text x="{(xb0 + xb1) / 2}" y="{y0 + bh + 46}" font-size="12.5" text-anchor="middle" fill="#1b2330">'
                'dsp.py + models.py: the same code runs live and offline  |  about 3 ms median per 10 ms block (one core)</text>')
-    out.append(f'<text x="{x0}" y="{y0 + bh + 82}" font-size="12.5" fill="#4a5361">Chains are JSON files. Shipped variants: '
-               '<tspan font-weight="600">chat_vt100</tspan>, <tspan font-weight="600">chat_thick</tspan> (+3 dB body at 200 Hz), '
-               '<tspan font-weight="600">game_rich</tspan> (+saturation, parallel compression).</text>')
+    out.append(f'<text x="{x0}" y="{y0 + bh + 82}" font-size="12.5" fill="#4a5361">Chains are JSON files. One neutral chain ships: '
+               '<tspan font-weight="600">starter</tspan> (no microphone-specific EQ). Fit your own EQ on top of it.</text>')
     del x_end
     out.append('</svg>')
     return "\n".join(out) + "\n"

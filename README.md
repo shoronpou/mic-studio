@@ -4,7 +4,7 @@
 
 [日本語](README.ja.md)
 
-![Signal chain: microphone, personal EQ, DPDFNet-2 denoiser, de-esser, compressor, gain and limiter, virtual cable, voice chat app](docs/chain.svg)
+![Signal chain: microphone, EQ, DPDFNet-2 denoiser, de-esser, compressor, gain and limiter, virtual cable, voice chat app](docs/chain.svg)
 
 ## What it is, and why
 
@@ -20,7 +20,9 @@ recording app can use as its microphone.
 
 ## Results
 
-Measured on one speaker and one headset (Razer Barracuda X Chroma). Each quality row is a paired
+Measured on one speaker and one headset (Razer Barracuda X Chroma). The experiments used EQ fitted to
+the author's voice (`game`, `chat_vt100`, `chat_thick`, `game_rich`); those personal chains are not
+shipped. The repository ships one neutral chain, `starter`, for you to fit your own EQ on. Each quality row is a paired
 difference in NISQA MOS over the same 26 eight-second segments, against the baseline named in the row,
 with a 95 % bootstrap interval.
 
@@ -62,7 +64,7 @@ pip install -r requirements.txt
 
 python -m micstudio models download      # DPDFNet-2 weights (Apache-2.0) into ./data/models
 python -m micstudio devices              # find your microphone and "CABLE Input"
-python -m micstudio live --input "Razer Barracuda X" --output "CABLE Input" --chain chat_thick
+python -m micstudio live --input "Razer Barracuda X" --output "CABLE Input" --chain starter
 ```
 
 Then pick **CABLE Output** as the microphone in Discord / Zoom / OBS and turn the app's own noise
@@ -75,7 +77,7 @@ are preferred). The Razer headset is only the tested example.
 Try it without touching any audio device:
 
 ```powershell
-python -m micstudio render noisy.wav clean.wav --chain chat_thick
+python -m micstudio render noisy.wav clean.wav --chain starter
 python -m micstudio calibrate noisy.wav --chain starter     # suggests the output gain for -20 LUFS
 python -m pytest                                            # synthetic signals only
 ```
@@ -120,10 +122,10 @@ A chain is a list of stages:
 ```
 
 EQ filters are `[kind, frequency_Hz, gain_dB, Q]` with kind `HP`, `LP`, `PK`, `LSC` or `HSC`; the maths is the
-RBJ cookbook, identical to Equalizer APO's filters. Shipped chains: `chat_thick` (default),
-`chat_vt100`, `game`, `game_rich`, `starter` (neutral, for a new microphone), `dsp_only` (no model).
-**The EQ values in the shipped chains were fitted to one headset and one voice**; start from `starter`
-and run `calibrate`.
+RBJ cookbook, identical to Equalizer APO's filters. One chain ships: `starter` (high-pass, DPDFNet-2,
+de-esser, compressor, gain, limiter; no microphone-specific EQ). Copy it into `./data/chains/`, run
+`calibrate` on a recording of your voice, and add your own EQ stages; the method is in
+[docs/DESIGN.md](docs/DESIGN.md).
 
 ## Limitations
 

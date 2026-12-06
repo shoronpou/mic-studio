@@ -1,3 +1,4 @@
+from pathlib import Path
 import json
 
 import numpy as np
@@ -50,18 +51,18 @@ def test_chain_files_carry_no_personal_notes():
 def test_cli_chains(capsys):
     cli.main(["chains"])
     out = capsys.readouterr().out.split()
-    assert {"raw", "chat_thick", "starter"} <= set(out)
+    assert set(out) == {"raw", "starter"}
 
 
 def test_cli_render_and_calibrate_roundtrip(tmp_path, capsys):
     noisy, _ = synthetic_speech(12.0)
     src, dst = tmp_path / "in.wav", tmp_path / "out.wav"
     sf.write(src, noisy.astype(np.float32), RATE, subtype="FLOAT")
-    cli.main(["render", str(src), str(dst), "--chain", "dsp_only"])
+    cli.main(["render", str(src), str(dst), "--chain", str(Path(__file__).parent / "fixtures" / "no_model.json")])
     y, sr = sf.read(dst)
     assert sr == RATE and len(y) == len(noisy) and np.all(np.isfinite(y))
     assert "rtf=" in capsys.readouterr().out
-    cli.main(["calibrate", str(src), "--chain", "dsp_only", "--target-lufs", "-20"])
+    cli.main(["calibrate", str(src), "--chain", str(Path(__file__).parent / "fixtures" / "no_model.json"), "--target-lufs", "-20"])
     assert "Add " in capsys.readouterr().out
 
 

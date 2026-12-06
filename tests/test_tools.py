@@ -84,7 +84,7 @@ def test_opus_roundtrip_keeps_length_and_a_voiced_tone():
 
 def test_ab_page_keeps_same_named_files_from_different_folders_apart(tmp_path):
     wavs = []
-    for d, f0 in (("raw", 200), ("chat_thick", 300)):
+    for d, f0 in (("raw", 200), ("starter", 300)):
         (tmp_path / d).mkdir()
         t = np.arange(RATE * 4) / RATE
         sf.write(tmp_path / d / "talk.wav", (0.1 * np.sin(2 * np.pi * f0 * t)).astype(np.float32), RATE)
@@ -92,5 +92,5 @@ def test_ab_page_keeps_same_named_files_from_different_folders_apart(tmp_path):
     subprocess.run([sys.executable, str(TOOLS / "ab_page.py"), str(tmp_path / "ab"), *wavs, "--start", "0", "--seconds", "3"],
                    check=True, capture_output=True)
     key = json.loads((tmp_path / "ab" / "answer.json").read_text())
-    assert sorted(key.values()) == ["chat_thick_talk", "raw_talk"]
-    assert (tmp_path / "ab" / "raw_talk.wav").exists() and (tmp_path / "ab" / "chat_thick_talk.wav").exists()
+    assert sorted(key.values()) == ["raw_talk", "starter_talk"]
+    assert (tmp_path / "ab" / "raw_talk.wav").exists() and (tmp_path / "ab" / "starter_talk.wav").exists()
