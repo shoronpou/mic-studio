@@ -1,0 +1,10 @@
+{
+  "description": "No neural model: high-pass, de-esser, compressor, limiter. Works without any downloaded weights (CPU-light, but no noise suppression).",
+  "stages": [
+    {"type": "eq", "filters": [["HP", 80.0, 0.0, 0.707]]},
+    {"type": "deess", "lo": 4000, "hi": 9500, "thresh_db": -36, "ratio": 3.0},
+    {"type": "comp", "thresh_db": -32, "ratio": 3.0, "attack_ms": 8, "release_ms": 120},
+    {"type": "gain", "db": 6.0},
+    {"type": "lim", "ceiling_db": -2.5, "release_ms": 60}
+  ]
+}

@@ -1,0 +1,23 @@
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.numba_cache/
+
+# user data, downloaded models, recordings, renders (never commit voices or weights)
+data/
+models/
+renders/
+ab/
+*.wav
+*.flac
+*.onnx
+*.tar
+*.npy
+*.pth
+
+# local scratch
+.trash/
+.env

@@ -1,0 +1,11 @@
+{
+  "description": "EQ shaped toward the average spectrum of commercial streamer speech, then DPDFNet-2, de-esser, compressor, limiter. EQ values were fitted to one headset (Razer Barracuda X Chroma) and one voice: use as a starting point, not as a universal preset.",
+  "stages": [
+    {"type": "eq", "filters": [["HP", 75.0, 0.0, 0.707], ["LSC", 90.9, 2.02, 0.707], ["HSC", 10235.6, -1.97, 0.707], ["PK", 376.2, -3.2, 1.044], ["PK", 424.9, -4.58, 2.42], ["PK", 4003.4, -1.26, 3.164], ["PK", 1507.4, 3.1, 0.864], ["PK", 7262.4, 3.15, 0.784], ["PK", 7733.8, 3.13, 0.865]]},
+    {"type": "model", "name": "dpdf"},
+    {"type": "deess", "lo": 4000, "hi": 9500, "thresh_db": -36, "ratio": 3.0},
+    {"type": "comp", "thresh_db": -32, "ratio": 3.0, "attack_ms": 8, "release_ms": 120},
+    {"type": "gain", "db": 13.19},
+    {"type": "lim", "ceiling_db": -2.5, "release_ms": 60}
+  ]
+}

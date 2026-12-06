@@ -1,0 +1,11 @@
+{
+  "description": "The chain behind the headline NISQA row in docs/DESIGN.md: a weak, warm EQ (20 % of the way toward an average male speech spectrum), DPDFNet-2, de-esser, compressor, limiter. EQ values were fitted to one headset (Razer Barracuda X Chroma) and one voice.",
+  "stages": [
+    {"type": "eq", "filters": [["HP", 75.0, 0.0, 0.707], ["LSC", 104.4, 0.22, 0.707], ["HSC", 10963.4, -0.78, 0.707], ["PK", 168.5, -1.27, 1.574], ["PK", 406.4, -0.95, 1.149], ["PK", 966.5, -0.47, 2.735], ["PK", 1576.5, 1.12, 0.933], ["PK", 6949.2, 2.29, 0.896], ["PK", 9794.5, 1.65, 2.706]]},
+    {"type": "model", "name": "dpdf"},
+    {"type": "deess", "lo": 4000, "hi": 9500, "thresh_db": -36, "ratio": 3.0},
+    {"type": "comp", "thresh_db": -32, "ratio": 3.0, "attack_ms": 8, "release_ms": 120},
+    {"type": "gain", "db": 12.46},
+    {"type": "lim", "ceiling_db": -2.5, "release_ms": 60}
+  ]
+}

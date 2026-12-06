@@ -1,0 +1,9 @@
+# Runtime + tests. Python 3.11+ (developed on 3.13). Windows 10/11 for live audio; render/tests run anywhere.
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12
+sounddevice>=0.4.6
+pyloudnorm>=0.1.1
+pandas>=2.0           # evaluation helpers (tools/)
+dpdfnet>=0.6.0        # Apache-2.0; pulls onnxruntime, librosa (and numba)
+pytest>=7.4

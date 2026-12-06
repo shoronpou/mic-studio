@@ -1,0 +1,11 @@
+{
+  "description": "Neutral starting point for a new microphone: high-pass, DPDFNet-2 denoise, light de-ess, compressor, limiter. No microphone-specific EQ. Run `micstudio calibrate <recording.wav> --chain starter` and set the gain stage it suggests.",
+  "stages": [
+    {"type": "eq", "filters": [["HP", 80.0, 0.0, 0.707]]},
+    {"type": "model", "name": "dpdf"},
+    {"type": "deess", "lo": 4000, "hi": 9500, "thresh_db": -36, "ratio": 3.0},
+    {"type": "comp", "thresh_db": -32, "ratio": 3.0, "attack_ms": 8, "release_ms": 120},
+    {"type": "gain", "db": 12.0},
+    {"type": "lim", "ceiling_db": -2.5, "release_ms": 60}
+  ]
+}

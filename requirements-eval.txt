@@ -1,0 +1,7 @@
+# Only for tools/nisqa_score.py + tools/nisqa_compare.py (objective scoring). Use a separate environment.
+-r requirements.txt
+torch>=2.0
+pyyaml
+scikit-learn
+matplotlib
+tqdm

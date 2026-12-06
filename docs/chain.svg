@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1146 232" width="1146" height="232" font-family="system-ui, Segoe UI, Helvetica, Arial, sans-serif">
+<title>mic-studio signal chain</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5b6472"/></marker></defs>
+<rect width="1146" height="232" rx="10" fill="#f7f8fa"/>
+<text x="24" y="36" font-size="17" font-weight="600" fill="#1b2330">Cheap headset mic in, studio-style voice out: one 10 ms block at a time</text>
+<rect x="24" y="64" width="118" height="74" rx="8" fill="#ffffff" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="83.0" y="90" font-size="14" font-weight="600" text-anchor="middle" fill="#1b2330">Microphone</text>
+<text x="83.0" y="110" font-size="11" text-anchor="middle" fill="#4a5361">WASAPI shared</text>
+<text x="83.0" y="125" font-size="11" text-anchor="middle" fill="#4a5361">48 kHz, 10 ms blocks</text>
+<rect x="164" y="64" width="118" height="74" rx="8" fill="#ffffff" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="223.0" y="90" font-size="14" font-weight="600" text-anchor="middle" fill="#1b2330">Personal EQ</text>
+<text x="223.0" y="110" font-size="11" text-anchor="middle" fill="#4a5361">RBJ biquads</text>
+<text x="223.0" y="125" font-size="11" text-anchor="middle" fill="#4a5361">high-pass 75 Hz + fit</text>
+<line x1="144" y1="101.0" x2="162" y2="101.0" stroke="#5b6472" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="304" y="64" width="118" height="74" rx="8" fill="#e8f0fe" stroke="#2f6fdb" stroke-width="1.5"/>
+<text x="363.0" y="90" font-size="14" font-weight="600" text-anchor="middle" fill="#1b2330">DPDFNet-2</text>
+<text x="363.0" y="110" font-size="11" text-anchor="middle" fill="#4a5361">ONNX, CPU, 1 thread</text>
+<text x="363.0" y="125" font-size="11" text-anchor="middle" fill="#4a5361">AI denoise, 11.7 ms</text>
+<line x1="284" y1="101.0" x2="302" y2="101.0" stroke="#5b6472" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="444" y="64" width="118" height="74" rx="8" fill="#ffffff" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="503.0" y="90" font-size="14" font-weight="600" text-anchor="middle" fill="#1b2330">De-esser</text>
+<text x="503.0" y="110" font-size="11" text-anchor="middle" fill="#4a5361">4 - 9.5 kHz band</text>
+<text x="503.0" y="125" font-size="11" text-anchor="middle" fill="#4a5361">3:1 above -36 dB</text>
+<line x1="424" y1="101.0" x2="442" y2="101.0" stroke="#5b6472" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="584" y="64" width="118" height="74" rx="8" fill="#ffffff" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="643.0" y="90" font-size="14" font-weight="600" text-anchor="middle" fill="#1b2330">Compressor</text>
+<text x="643.0" y="110" font-size="11" text-anchor="middle" fill="#4a5361">3:1 above -32 dB</text>
+<text x="643.0" y="125" font-size="11" text-anchor="middle" fill="#4a5361">8 ms / 120 ms</text>
+<line x1="564" y1="101.0" x2="582" y2="101.0" stroke="#5b6472" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="724" y="64" width="118" height="74" rx="8" fill="#ffffff" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="783.0" y="90" font-size="14" font-weight="600" text-anchor="middle" fill="#1b2330">Gain + limiter</text>
+<text x="783.0" y="110" font-size="11" text-anchor="middle" fill="#4a5361">about -20 LUFS</text>
+<text x="783.0" y="125" font-size="11" text-anchor="middle" fill="#4a5361">ceiling -2.5 dBFS</text>
+<line x1="704" y1="101.0" x2="722" y2="101.0" stroke="#5b6472" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="864" y="64" width="118" height="74" rx="8" fill="#ffffff" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="923.0" y="90" font-size="14" font-weight="600" text-anchor="middle" fill="#1b2330">Virtual cable</text>
+<text x="923.0" y="110" font-size="11" text-anchor="middle" fill="#4a5361">e.g. VB-CABLE</text>
+<text x="923.0" y="125" font-size="11" text-anchor="middle" fill="#4a5361">output device</text>
+<line x1="844" y1="101.0" x2="862" y2="101.0" stroke="#5b6472" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1004" y="64" width="118" height="74" rx="8" fill="#ffffff" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="1063.0" y="90" font-size="14" font-weight="600" text-anchor="middle" fill="#1b2330">Voice chat</text>
+<text x="1063.0" y="110" font-size="11" text-anchor="middle" fill="#4a5361">Discord, Zoom,</text>
+<text x="1063.0" y="125" font-size="11" text-anchor="middle" fill="#4a5361">OBS, games</text>
+<line x1="984" y1="101.0" x2="1002" y2="101.0" stroke="#5b6472" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M164 156 v8 H842 v-8" fill="none" stroke="#2f6fdb" stroke-width="1.5"/>
+<text x="503.0" y="184" font-size="12.5" text-anchor="middle" fill="#1b2330">dsp.py + models.py: the same code runs live and offline  |  about 3 ms median per 10 ms block (one core)</text>
+<text x="24" y="220" font-size="12.5" fill="#4a5361">Chains are JSON files. Shipped variants: <tspan font-weight="600">chat_vt100</tspan>, <tspan font-weight="600">chat_thick</tspan> (+3 dB body at 200 Hz), <tspan font-weight="600">game_rich</tspan> (+saturation, parallel compression).</text>
+</svg>
